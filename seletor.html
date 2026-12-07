@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>JCinforCell · Seletor de Modelo, Android e Binário</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0e1626;
+      --panel-2: #142036;
+      --border: #243656;
+      --text: #eef4ff;
+      --muted: #98abc9;
+      --accent: #3b82f6;
+      --accent-2: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #101b31 0%, var(--bg) 58%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .top-bar {
+      background: rgba(14, 22, 38, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 55%, #16a34a 100%);
+      border: 1px solid #60a5fa;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 6px 12px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .wizard-card {
+      background: linear-gradient(180deg, #101c33 0%, #0c1526 100%);
+      border: 2px solid #2b4c7e;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .wizard-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .wizard-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #7dd3fc;
+    }
+
+    .step-badge {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: #86efac;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .wizard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .step-box {
+      background: rgba(14, 24, 44, 0.9);
+      border: 1px solid #243b63;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #60a5fa;
+    }
+
+    .step-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .select-input,
+    .search-input,
+    .text-input {
+      width: 100%;
+      background: #081224;
+      border: 1px solid #2c4a78;
+      border-radius: 10px;
+      padding: 9px 11px;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    .select-input:focus,
+    .search-input:focus,
+    .text-input:focus {
+      outline: none;
+      border-color: var(--accent-2);
+    }
+
+    .summary-bar {
+      background: #07101f;
+      border: 1px solid #264470;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .summary-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .summary-main {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .summary-sub {
+      font-size: 0.76rem;
+      color: #93c5fd;
+    }
+
+    .btn-go {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      border: 1px solid #86efac;
+      color: #04130a;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
+    }
+
+    .btn-go:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-go:not(:disabled):hover {
+      filter: brightness(1.06);
+    }
+
+    .btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: #1a2b48;
+    }
+
+    .btn-pix {
+      background: linear-gradient(135deg, #0d9488, #16a34a);
+      border: 1px solid #6ee7b7;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-pix:hover {
+      filter: brightness(1.07);
+    }
+
+    .catalog-header {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .brand-count {
+      font-size: 0.74rem;
+      color: var(--muted);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 9px;
+    }
+
+    .series-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .series-title {
+      margin: 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 8px;
+    }
+
+    .model-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .model-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-2);
+      background: #182947;
+    }
+
+    .model-card.selected-card {
+      border: 2px solid #22c55e;
+      background: #102a24;
+    }
+
+    .model-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .model-os {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .model-open {
+      margin-top: 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #4ade80;
+    }
+
+    .empty-state {
+      background: var(--panel);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .info-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+    }
+
+    .info-card-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .info-card-sub {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .pix-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pix-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .feedback-msg {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #86efac;
+      min-height: 18px;
+    }
+
+    .about-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .about-backdrop.open {
+      display: flex;
+    }
+
+    .about-modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--panel);
+      border: 1px solid #355282;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+    }
+
+    .about-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .about-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .about-text {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #dbeafe;
+      line-height: 1.48;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="brand-logo">JCinforCell</div>
+        <div>
+          <h1 class="brand-title">Central de Atalhos Diretos por Aparelho</h1>
+          <p class="brand-sub">Escolha Modelo + Versão do Android + Binário para ir direto ao aplicativo ou configuração real no celular</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn" id="resetAllBtn">Redefinir Tudo</button>
+        <button type="button" class="btn" id="openAboutBtn" aria-label="Sobre">
+          <span>Sobre</span>
+          <span aria-hidden="true">ⓘ</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="wizard-card">
+      <div class="wizard-header">
+        <h2 class="wizard-title">1. Modelo &nbsp;→&nbsp; 2. Android &nbsp;→&nbsp; 3. Binário</h2>
+        <span class="step-badge">Atalhos Reais Diretos</span>
+      </div>
+
+      <div class="wizard-grid">
+        <div class="step-box">
+          <span class="step-num">Passo 1 · Modelo</span>
+          <label class="step-label" for="filterBrand">Marca, Linha e Aparelho</label>
+          <select id="filterBrand" class="select-input">
+            <option value="TODAS">Todas as marcas</option>
+          </select>
+          <select id="filterSeries" class="select-input">
+            <option value="TODAS">Todas as linhas (ex.: Moto G, Série A)</option>
+          </select>
+          <input
+            type="search"
+            id="searchModel"
+            class="search-input"
+            placeholder="Buscar modelo (ex.: Moto G53, A146M, C73)..."
+          />
+          <select id="selectedModelSelect" class="select-input"></select>
+        </div>
+
+        <div class="step-box">
+          <span class="step-num">Passo 2 · Versão do Android</span>
+          <label class="step-label" for="selectedAndroidVersion">Android do Aparelho (4.4 até 20)</label>
+          <select id="selectedAndroidVersion" class="select-input">
+            <option value="Android 4.4 KitKat">Android 4.4 KitKat (API 19)</option>
+            <option value="Android 5.0 Lollipop">Android 5.0 / 5.1 Lollipop (API 21-22)</option>
+            <option value="Android 6.0 Marshmallow">Android 6.0 Marshmallow (API 23)</option>
+            <option value="Android 7.0 Nougat">Android 7.0 / 7.1 Nougat (API 24-25)</option>
+            <option value="Android 8.0 Oreo">Android 8.0 / 8.1 Oreo (API 26-27)</option>
+            <option value="Android 8.1 Go">Android 8.1 Go Edition</option>
+            <option value="Android 9 Pie">Android 9 Pie (API 28)</option>
+            <option value="Android 9 Go">Android 9 Go Edition</option>
+            <option value="Android 10">Android 10 (API 29)</option>
+            <option value="Android 10 Go">Android 10 Go Edition</option>
+            <option value="Android 11">Android 11 (API 30)</option>
+            <option value="Android 11 Go">Android 11 Go Edition</option>
+            <option value="Android 12">Android 12 / 12L (API 31-32)</option>
+            <option value="Android 12 Go">Android 12 Go Edition</option>
+            <option value="Android 13">Android 13 (API 33)</option>
+            <option value="Android 13 Go">Android 13 Go Edition</option>
+            <option value="Android 14">Android 14 (API 34)</option>
+            <option value="Android 14 Go">Android 14 Go Edition</option>
+            <option value="Android 15">Android 15 (API 35)</option>
+            <option value="Android 15 Go">Android 15 Go Edition</option>
+            <option value="Android 16">Android 16 (API 36)</option>
+            <option value="Android 17">Android 17 (API 37)</option>
+            <option value="Android 18">Android 18 (API 38)</option>
+            <option value="Android 19">Android 19 (API 39)</option>
+            <option value="Android 20">Android 20 (Atual / Máx)</option>
+          </select>
+          <span style="font-size:0.74rem;color:var(--muted);" id="deviceDefaultOsHint">
+            Sistema base do modelo: -
+          </span>
+        </div>
+
+        <div class="step-box">
+          <span class="step-num">Passo 3 · Binário / Patch</span>
+          <label class="step-label" for="selectedBinaryVersion">Binário do Aparelho (1 ao 20)</label>
+          <select id="selectedBinaryVersion" class="select-input">
+            <option value="Binário 1 (U1 / S1)">Binário 1 (U1 / S1)</option>
+            <option value="Binário 2 (U2 / S2)">Binário 2 (U2 / S2)</option>
+            <option value="Binário 3 (U3 / S3)">Binário 3 (U3 / S3)</option>
+            <option value="Binário 4 (U4 / S4)">Binário 4 (U4 / S4)</option>
+            <option value="Binário 5 (U5 / S5)">Binário 5 (U5 / S5)</option>
+            <option value="Binário 6 (U6 / S6)">Binário 6 (U6 / S6)</option>
+            <option value="Binário 7 (U7 / S7)">Binário 7 (U7 / S7)</option>
+            <option value="Binário 8 (U8 / S8)">Binário 8 (U8 / S8)</option>
+            <option value="Binário 9 (U9 / S9)">Binário 9 (U9 / S9)</option>
+            <option value="Binário 10 (U10 / S10)">Binário 10 (U10 / S10)</option>
+            <option value="Binário 11 (U11 / S11)">Binário 11 (U11 / S11)</option>
+            <option value="Binário 12 (U12 / S12)">Binário 12 (U12 / S12)</option>
+            <option value="Binário 13 (U13 / S13)">Binário 13 (U13 / S13)</option>
+            <option value="Binário 14 (U14 / S14)">Binário 14 (U14 / S14)</option>
+            <option value="Binário 15 (U15 / S15)">Binário 15 (U15 / S15)</option>
+            <option value="Binário 16 (U16 / S16)">Binário 16 (U16 / S16)</option>
+            <option value="Binário 17 (U17 / S17)">Binário 17 (U17 / S17)</option>
+            <option value="Binário 18 (U18 / S18)">Binário 18 (U18 / S18)</option>
+            <option value="Binário 19 (U19 / S19)">Binário 19 (U19 / S19)</option>
+            <option value="Binário 20 (U20 / S20)">Binário 20 (U20 / S20)</option>
+          </select>
+          <span style="font-size:0.74rem;color:var(--muted);">
+            Ajusta os atalhos de segurança e sistema do Binário 1 ao 20.
+          </span>
+        </div>
+      </div>
+
+      <div class="summary-bar">
+        <div class="summary-text">
+          <span class="summary-main" id="summaryMain">Selecione o aparelho acima</span>
+          <span class="summary-sub" id="summarySub">Modelo + Android + Binário prontos para abrir</span>
+        </div>
+        <button type="button" class="btn-go" id="goShortcutsBtn">
+          Ir para Atalhos →
+        </button>
+      </div>
+    </div>
+
+    <div class="catalog-header">
+      <strong style="font-size:0.88rem;">Lista de Modelos (toque no aparelho para abrir os atalhos reais de apps e configurações)</strong>
+      <span style="font-size:0.78rem;color:var(--muted);" id="resultsCount">Carregando modelos...</span>
+    </div>
+
+    <div id="catalogContainer"></div>
+
+    <section class="info-card" aria-label="Apoiar via Pix">
+      <h2 class="info-card-title">Apoio · Chave Pix</h2>
+      <p class="info-card-sub">
+        Chave Pix para apoiar a manutenção e atualização dos atalhos por modelo, versão do Android e binário.
+      </p>
+
+      <div class="pix-controls">
+        <label for="pixKeyInput" style="font-size:0.72rem;color:#93c5fd;font-weight:700;">
+          Chave Pix:
+        </label>
+        <div class="pix-row">
+          <input
+            type="text"
+            id="pixKeyInput"
+            class="text-input"
+            value="jcinforcell67@gmail.com"
+            readonly
+          />
+          <button type="button" class="btn-pix" id="copyPixBtn">Copiar Pix</button>
+        </div>
+        <span class="feedback-msg" id="pixFeedback">Chave Pix pronta para copiar.</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="about-backdrop" id="aboutBackdrop" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="about-modal">
+      <div class="about-head">
+        <h2 class="about-title" id="aboutTitle">Sobre · JCinforCell</h2>
+        <button type="button" class="btn" id="closeAboutBtn">Fechar</button>
+      </div>
+      <p class="about-text">
+        Atalhos reais para clicar e ir diretamente ao aplicativo ou à configuração no celular, conforme o modelo, a versão do Android e o binário selecionados.
+      </p>
+      <p class="about-text">
+        <strong>JCinforCell</strong> · Chave Pix: <strong>jcinforcell67@gmail.com</strong>.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DEFAULT_PIX_KEY = "jcinforcell67@gmail.com";
+
+      const MODEL_SPECS = [
+        ["Samsung Galaxy", "Série S", "Galaxy S24 Ultra (SM-S928B)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série S", "Galaxy S24+ (SM-S926B)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série S", "Galaxy S24 (SM-S921B)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série S", "Galaxy S23 Ultra (SM-S918B)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série S", "Galaxy S23 FE (SM-S711B)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série S", "Galaxy S23+ (SM-S916B)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série S", "Galaxy S23 (SM-S911B)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série S", "Galaxy S22 Ultra (SM-S908B)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série S", "Galaxy S22+ (SM-S906B)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série S", "Galaxy S22 (SM-S901B)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série S", "Galaxy S21 FE 5G (SM-G990E)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série S", "Galaxy S21 Ultra 5G (SM-G998B)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série S", "Galaxy S21 5G (SM-G991B)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série S", "Galaxy S20 FE 5G (SM-G781B)", "Android 13 · One UI 5.1", "Android 13"],
+        ["Samsung Galaxy", "Série S", "Galaxy S20 FE 4G (SM-G780G)", "Android 13 · One UI 5.1", "Android 13"],
+
+        ["Samsung Galaxy", "Série A", "Galaxy A55 5G (SM-A556E)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A54 5G (SM-A546E)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A53 5G (SM-A536E)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A52s 5G (SM-A528B)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A52 (SM-A525M)", "Android 13 · One UI 5.1", "Android 13"],
+        ["Samsung Galaxy", "Série A", "Galaxy A35 5G (SM-A356E)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A34 5G (SM-A346M)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A33 5G (SM-A336M)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A32 5G (SM-A326B)", "Android 13 · One UI 5.1", "Android 13"],
+        ["Samsung Galaxy", "Série A", "Galaxy A32 4G (SM-A325M)", "Android 13 · One UI 5.1", "Android 13"],
+        ["Samsung Galaxy", "Série A", "Galaxy A25 5G (SM-A256E)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A24 4G (SM-A245M)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A23 5G (SM-A236M)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A23 4G (SM-A235M)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A15 5G (SM-A156M)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A15 4G (SM-A155M)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A14 5G (SM-A146M)", "Android 14 · One UI 6.0", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A14 4G (SM-A145M)", "Android 14 · One UI 6.0", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A13 5G (SM-A136M)", "Android 14 · One UI 6.0", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A13 4G (SM-A135M)", "Android 14 · One UI 6.0", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A12 (SM-A127M)", "Android 12 · One UI Core 4.1", "Android 12"],
+        ["Samsung Galaxy", "Série A", "Galaxy A11 (SM-A115M)", "Android 12 · One UI Core 3.1", "Android 12"],
+        ["Samsung Galaxy", "Série A", "Galaxy A10s (SM-A107M)", "Android 11 · One UI Core 2.5", "Android 11"],
+        ["Samsung Galaxy", "Série A", "Galaxy A05s (SM-A057M)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A05 (SM-A055M)", "Android 14 · One UI Core 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A04e (SM-A042M)", "Android 14 · One UI Core 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A04s (SM-A047M)", "Android 14 · One UI Core 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A04 (SM-A045M)", "Android 14 · One UI Core 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A03 Core (SM-A032M)", "Android 12 Go · One UI Core", "Android 12 Go"],
+        ["Samsung Galaxy", "Série A", "Galaxy A03s (SM-A037M)", "Android 13 · One UI Core 5.1", "Android 13"],
+        ["Samsung Galaxy", "Série A", "Galaxy A03 (SM-A035M)", "Android 13 · One UI Core 5.1", "Android 13"],
+        ["Samsung Galaxy", "Série A", "Galaxy A02s (SM-A025M)", "Android 12 · One UI Core 4.1", "Android 12"],
+        ["Samsung Galaxy", "Série A", "Galaxy A01 Core (SM-A013M)", "Android 10 Go Edition", "Android 10 Go"],
+        ["Samsung Galaxy", "Série A", "Galaxy A73 5G (SM-A736B)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série A", "Galaxy A72 (SM-A725M)", "Android 13 · One UI 5.1", "Android 13"],
+
+        ["Samsung Galaxy", "Série M & F", "Galaxy M55 5G (SM-M556B)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série M & F", "Galaxy M54 5G (SM-M546B)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série M & F", "Galaxy M53 5G (SM-M536B)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série M & F", "Galaxy M34 5G (SM-M346B)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série M & F", "Galaxy M23 5G (SM-M236B)", "Android 14 · One UI 6.0", "Android 14"],
+        ["Samsung Galaxy", "Série M & F", "Galaxy M15 5G (SM-M156B)", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série M & F", "Galaxy M14 5G (SM-M146B)", "Android 14 · One UI 6.0", "Android 14"],
+        ["Samsung Galaxy", "Série M & F", "Galaxy F55 5G", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série M & F", "Galaxy F54 5G", "Android 14 · One UI 6.1", "Android 14"],
+        ["Samsung Galaxy", "Série M & F", "Galaxy F15 5G", "Android 14 · One UI 6.1", "Android 14"],
+
+        ["Samsung Galaxy", "Série Z & Note", "Galaxy Z Fold 6 (SM-F956B)", "Android 14 · One UI 6.1.1", "Android 14"],
+        ["Samsung Galaxy", "Série Z & Note", "Galaxy Z Fold 5 (SM-F946B)", "Android 14 · One UI 6.1.1", "Android 14"],
+        ["Samsung Galaxy", "Série Z & Note", "Galaxy Z Flip 6 (SM-F741B)", "Android 14 · One UI 6.1.1", "Android 14"],
+        ["Samsung Galaxy", "Série Z & Note", "Galaxy Z Flip 5 (SM-F731B)", "Android 14 · One UI 6.1.1", "Android 14"],
+        ["Samsung Galaxy", "Série Z & Note", "Galaxy Note 20 Ultra (SM-N985F)", "Android 13 · One UI 5.1", "Android 13"],
+        ["Samsung Galaxy", "Série Z & Note", "Galaxy Note 10 Lite (SM-N770F)", "Android 13 · One UI 5.1", "Android 13"],
+
+        ["Motorola", "Moto E", "Moto E40 (XT2159-1)", "Android 11", "Android 11"],
+        ["Motorola", "Moto E", "Moto E32 (XT2227-2)", "Android 12", "Android 12"],
+        ["Motorola", "Moto E", "Moto E30 (XT2159-3)", "Android 11 Go Edition", "Android 11 Go"],
+        ["Motorola", "Moto E", "Moto E22 (XT2239-20)", "Android 12 / 13", "Android 13"],
+        ["Motorola", "Moto E", "Moto E22i (XT2239-16)", "Android 12 Go Edition", "Android 12 Go"],
+        ["Motorola", "Moto E", "Moto E20 (XT2155-1)", "Android 11 Go Edition", "Android 11 Go"],
+        ["Motorola", "Moto E", "Moto E14 (XT2421-12)", "Android 14 Go Edition", "Android 14 Go"],
+        ["Motorola", "Moto E", "Moto E13 (XT2345-1)", "Android 13 Go Edition", "Android 13 Go"],
+        ["Motorola", "Moto E", "Moto E7i Power (XT2097-14)", "Android 10 Go Edition", "Android 10 Go"],
+        ["Motorola", "Moto E", "Moto E7 Power (XT2097-15)", "Android 10 Go Edition", "Android 10 Go"],
+        ["Motorola", "Moto E", "Moto E7 Plus (XT2081-1)", "Android 11", "Android 11"],
+        ["Motorola", "Moto E", "Moto E7 (XT2095-1)", "Android 10", "Android 10"],
+        ["Motorola", "Moto E", "Moto E6s (XT2053-2)", "Android 9 Pie", "Android 9 Pie"],
+        ["Motorola", "Moto E", "Moto E6 Plus (XT2025-1)", "Android 9 Pie", "Android 9 Pie"],
+        ["Motorola", "Moto E", "Moto E6 Play (XT2029-1)", "Android 9 Go Edition", "Android 9 Go"],
+
+        ["Motorola", "Moto G", "Moto G85 5G (XT2427-1)", "Android 14 · Hello UI", "Android 14"],
+        ["Motorola", "Moto G", "Moto G84 5G (XT2347-1)", "Android 14 · MyUX", "Android 14"],
+        ["Motorola", "Moto G", "Moto G73 5G (XT2337-1)", "Android 14 · MyUX", "Android 14"],
+        ["Motorola", "Moto G", "Moto G72 (XT2255-1)", "Android 13 · MyUX", "Android 13"],
+        ["Motorola", "Moto G", "Moto G71 5G (XT2169-1)", "Android 12 · MyUX", "Android 12"],
+        ["Motorola", "Moto G", "Moto G64 5G (XT2431-3)", "Android 14 · MyUX", "Android 14"],
+        ["Motorola", "Moto G", "Moto G62 5G (XT2223-1)", "Android 13 · MyUX", "Android 13"],
+        ["Motorola", "Moto G", "Moto G60s (XT2133-1)", "Android 12 · MyUX", "Android 12"],
+        ["Motorola", "Moto G", "Moto G60 (XT2135-1)", "Android 12 · MyUX", "Android 12"],
+        ["Motorola", "Moto G", "Moto G54 5G (XT2343-1)", "Android 14 · MyUX", "Android 14"],
+        ["Motorola", "Moto G", "Moto G53 5G (XT2335-2)", "Android 13 · MyUX", "Android 13"],
+        ["Motorola", "Moto G", "Moto G52 (XT2221-1)", "Android 13 · MyUX", "Android 13"],
+        ["Motorola", "Moto G", "Moto G51 5G (XT2171-1)", "Android 12 · MyUX", "Android 12"],
+        ["Motorola", "Moto G", "Moto G50 5G (XT2137-1)", "Android 12 · MyUX", "Android 12"],
+        ["Motorola", "Moto G", "Moto G42 (XT2233-2)", "Android 13 · MyUX", "Android 13"],
+        ["Motorola", "Moto G", "Moto G41 (XT2167-1)", "Android 12 · MyUX", "Android 12"],
+        ["Motorola", "Moto G", "Moto G34 5G (XT2363-4)", "Android 14 · MyUX", "Android 14"],
+        ["Motorola", "Moto G", "Moto G32 (XT2223-2)", "Android 13 · MyUX", "Android 13"],
+        ["Motorola", "Moto G", "Moto G31 (XT2173-1)", "Android 12 · MyUX", "Android 12"],
+        ["Motorola", "Moto G", "Moto G30 (XT2129-1)", "Android 12 · MyUX", "Android 12"],
+        ["Motorola", "Moto G", "Moto G24 Power (XT2423-1)", "Android 14 · MyUX", "Android 14"],
+        ["Motorola", "Moto G", "Moto G24 (XT2423-3)", "Android 14 · MyUX", "Android 14"],
+        ["Motorola", "Moto G", "Moto G23 (XT2241-1)", "Android 13 · MyUX", "Android 13"],
+        ["Motorola", "Moto G", "Moto G22 (XT2231-1)", "Android 12 · MyUX", "Android 12"],
+        ["Motorola", "Moto G", "Moto G20 (XT2128-1)", "Android 11", "Android 11"],
+        ["Motorola", "Moto G", "Moto G14 (XT2341-4)", "Android 14 · MyUX", "Android 14"],
+        ["Motorola", "Moto G", "Moto G13 (XT2331-1)", "Android 13 · MyUX", "Android 13"],
+        ["Motorola", "Moto G", "Moto G10 (XT2127-1)", "Android 11", "Android 11"],
+        ["Motorola", "Moto G", "Moto G04s (XT2421-10)", "Android 14 · MyUX", "Android 14"],
+        ["Motorola", "Moto G", "Moto G04 (XT2421-1)", "Android 14 · MyUX", "Android 14"],
+        ["Motorola", "Moto G", "Moto G9 Play (XT2083-1)", "Android 11", "Android 11"],
+        ["Motorola", "Moto G", "Moto G9 Plus (XT2087-1)", "Android 11", "Android 11"],
+        ["Motorola", "Moto G", "Moto G8 Play (XT2015-2)", "Android 9 Pie", "Android 9 Pie"],
+        ["Motorola", "Moto G", "Moto G8 Plus (XT2019-2)", "Android 10", "Android 10"],
+        ["Motorola", "Moto G", "Moto G8 Power Lite (XT2055-1)", "Android 10", "Android 10"],
+
+        ["Motorola", "Edge", "Motorola Edge 50 Ultra", "Android 14 · Hello UI", "Android 14"],
+        ["Motorola", "Edge", "Motorola Edge 50 Pro", "Android 14 · Hello UI", "Android 14"],
+        ["Motorola", "Edge", "Motorola Edge 50 Fusion", "Android 14 · Hello UI", "Android 14"],
+        ["Motorola", "Edge", "Motorola Edge 50 Neo", "Android 14 · Hello UI", "Android 14"],
+        ["Motorola", "Edge", "Motorola Edge 40 Neo", "Android 14 · MyUX", "Android 14"],
+        ["Motorola", "Edge", "Motorola Edge 40", "Android 14 · MyUX", "Android 14"],
+        ["Motorola", "Edge", "Motorola Edge 30 Ultra", "Android 14 · MyUX", "Android 14"],
+        ["Motorola", "Edge", "Motorola Edge 30 Pro", "Android 14 · MyUX", "Android 14"],
+        ["Motorola", "Edge", "Motorola Edge 30 Fusion", "Android 14 · MyUX", "Android 14"],
+        ["Motorola", "Edge", "Motorola Edge 30 Neo", "Android 13 · MyUX", "Android 13"],
+        ["Motorola", "Edge", "Motorola Edge 30", "Android 13 · MyUX", "Android 13"],
+        ["Motorola", "Edge", "Motorola Edge 20 Pro", "Android 13 · MyUX", "Android 13"],
+        ["Motorola", "Edge", "Motorola Edge 20 Lite", "Android 12 · MyUX", "Android 12"],
+        ["Motorola", "Edge", "Motorola Edge 20", "Android 12 · MyUX", "Android 12"],
+
+        ["Motorola", "Razr & One", "Motorola Razr 50 Ultra", "Android 14 · Hello UI", "Android 14"],
+        ["Motorola", "Razr & One", "Motorola Razr 50", "Android 14 · Hello UI", "Android 14"],
+        ["Motorola", "Razr & One", "Motorola Razr 40 Ultra", "Android 14 · MyUX", "Android 14"],
+        ["Motorola", "Razr & One", "Motorola Razr 40", "Android 14 · MyUX", "Android 14"],
+        ["Motorola", "Razr & One", "Motorola One Fusion+ (XT2067-1)", "Android 11", "Android 11"],
+        ["Motorola", "Razr & One", "Motorola One Fusion (XT2073-2)", "Android 11", "Android 11"],
+        ["Motorola", "Razr & One", "Motorola One Macro (XT2016-2)", "Android 10", "Android 10"],
+        ["Motorola", "Razr & One", "Motorola One Vision (XT1970-1)", "Android 11", "Android 11"],
+
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 13 Pro+ 5G", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 13 Pro 5G", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 13 Pro 4G", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 13 5G", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 13 4G", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 12 Pro+ 5G", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 12 Pro 5G", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 12 Pro 4G", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 12S", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 12 5G", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 12 4G", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 11 Pro+ 5G", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 11 Pro 5G", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 11 Pro 4G", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 11S", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 11", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 10 Pro", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 10S", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 10 5G", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 10", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 9 Pro", "Android 12 · MIUI 13", "Android 12"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 9S", "Android 12 · MIUI 13", "Android 12"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 9", "Android 12 · MIUI 13", "Android 12"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 8 (2021)", "Android 11 · MIUI 12.5", "Android 11"],
+        ["Redmi / Poco", "Redmi Note", "Redmi Note 8 Pro", "Android 11 · MIUI 12.5", "Android 11"],
+
+        ["Redmi / Poco", "Redmi Série", "Redmi 15C", "Android 15 · HyperOS", "Android 15"],
+        ["Redmi / Poco", "Redmi Série", "Redmi 14C", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Redmi Série", "Redmi 13C 5G", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Redmi Série", "Redmi 13C", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Redmi Série", "Redmi 13 4G", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Redmi Série", "Redmi 12C", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Redmi Série", "Redmi 12 5G", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Redmi Série", "Redmi 12 4G", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Redmi Série", "Redmi 10C", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Redmi Série", "Redmi 10A", "Android 12 · MIUI 12.5", "Android 12"],
+        ["Redmi / Poco", "Redmi Série", "Redmi 10 (2022)", "Android 13 · MIUI 13", "Android 13"],
+        ["Redmi / Poco", "Redmi Série", "Redmi 10", "Android 13 · MIUI 13", "Android 13"],
+        ["Redmi / Poco", "Redmi Série", "Redmi 9A", "Android 10 · MIUI 12", "Android 10"],
+        ["Redmi / Poco", "Redmi Série", "Redmi 9C", "Android 10 · MIUI 12", "Android 10"],
+        ["Redmi / Poco", "Redmi Série", "Redmi 9T", "Android 12 · MIUI 13", "Android 12"],
+        ["Redmi / Poco", "Redmi Série", "Redmi A3x", "Android 14 Go · HyperOS", "Android 14 Go"],
+        ["Redmi / Poco", "Redmi Série", "Redmi A3", "Android 14 Go · MIUI", "Android 14 Go"],
+        ["Redmi / Poco", "Redmi Série", "Redmi A2+", "Android 13 Go Edition", "Android 13 Go"],
+        ["Redmi / Poco", "Redmi Série", "Redmi A2", "Android 13 Go Edition", "Android 13 Go"],
+        ["Redmi / Poco", "Redmi Série", "Redmi A1+", "Android 12 Go Edition", "Android 12 Go"],
+        ["Redmi / Poco", "Redmi Série", "Redmi A1", "Android 12 Go Edition", "Android 12 Go"],
+
+        ["Redmi / Poco", "Poco Série", "Poco F6 Pro", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Poco Série", "Poco F6", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Poco Série", "Poco F5 Pro", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Poco Série", "Poco F5", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Poco Série", "Poco F4 GT", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Poco Série", "Poco F4", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Poco Série", "Poco X6 Pro 5G", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Poco Série", "Poco X6 5G", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Poco Série", "Poco X5 Pro 5G", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Poco Série", "Poco X5 5G", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Poco Série", "Poco X4 Pro 5G", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Poco Série", "Poco X3 GT", "Android 12 · MIUI 13", "Android 12"],
+        ["Redmi / Poco", "Poco Série", "Poco X3 Pro", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Poco Série", "Poco M6 Pro 5G", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Poco Série", "Poco M6 Pro 4G", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Poco Série", "Poco M6 5G", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Poco Série", "Poco M5s", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Poco Série", "Poco M5", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Poco Série", "Poco C65", "Android 14 · HyperOS", "Android 14"],
+        ["Redmi / Poco", "Poco Série", "Poco C55", "Android 13 · MIUI 14", "Android 13"],
+        ["Redmi / Poco", "Poco Série", "Poco C40", "Android 11 · MIUI 13 Go", "Android 11 Go"],
+
+        ["Realme", "Realme GT", "Realme GT 6", "Android 14 · Realme UI 5.0", "Android 14"],
+        ["Realme", "Realme GT", "Realme GT 6T", "Android 14 · Realme UI 5.0", "Android 14"],
+        ["Realme", "Realme GT", "Realme GT Neo 5", "Android 14 · Realme UI 5.0", "Android 14"],
+        ["Realme", "Realme GT", "Realme GT 2 Pro", "Android 14 · Realme UI 5.0", "Android 14"],
+        ["Realme", "Realme GT", "Realme GT Master Edition", "Android 13 · Realme UI 4.0", "Android 13"],
+
+        ["Realme", "Realme Numérica", "Realme 13 Pro+ 5G", "Android 14 · Realme UI 5.0", "Android 14"],
+        ["Realme", "Realme Numérica", "Realme 13+ 5G", "Android 14 · Realme UI 5.0", "Android 14"],
+        ["Realme", "Realme Numérica", "Realme 12 Pro+ 5G", "Android 14 · Realme UI 5.0", "Android 14"],
+        ["Realme", "Realme Numérica", "Realme 12 Pro 5G", "Android 14 · Realme UI 5.0", "Android 14"],
+        ["Realme", "Realme Numérica", "Realme 12+ 5G", "Android 14 · Realme UI 5.0", "Android 14"],
+        ["Realme", "Realme Numérica", "Realme 12 5G", "Android 14 · Realme UI 5.0", "Android 14"],
+        ["Realme", "Realme Numérica", "Realme 11 Pro+ 5G", "Android 14 · Realme UI 5.0", "Android 14"],
+        ["Realme", "Realme Numérica", "Realme 11 Pro 5G", "Android 14 · Realme UI 5.0", "Android 14"],
+        ["Realme", "Realme Numérica", "Realme 11x 5G", "Android 14 · Realme UI 5.0", "Android 14"],
+        ["Realme", "Realme Numérica", "Realme 11 5G", "Android 14 · Realme UI 4.0", "Android 14"],
+        ["Realme", "Realme Numérica", "Realme 11 4G", "Android 14 · Realme UI 5.0", "Android 14"],
+        ["Realme", "Realme Numérica", "Realme 10 Pro+ 5G", "Android 14 · Realme UI 5.0", "Android 14"],
+        ["Realme", "Realme Numérica", "Realme 10 Pro 5G", "Android 14 · Realme UI 5.0", "Android 14"],
+        ["Realme", "Realme Numérica", "Realme 10", "Android 13 · Realme UI 4.0", "Android 13"],
+        ["Realme", "Realme Numérica", "Realme 9 Pro+ 5G", "Android 14 · Realme UI 5.0", "Android 14"],
+        ["Realme", "Realme Numérica", "Realme 9 Pro", "Android 13 · Realme UI 4.0", "Android 13"],
+        ["Realme", "Realme Numérica", "Realme 9i", "Android 13 · Realme UI 4.0", "Android 13"],
+        ["Realme", "Realme Numérica", "Realme 8", "Android 13 · Realme UI 4.0", "Android 13"],
+
+        ["Realme", "Realme C & Note", "Realme C73", "Android 15 · Realme UI 6.0", "Android 15"],
+        ["Realme", "Realme C & Note", "Realme C67", "Android 14 · Realme UI", "Android 14"],
+        ["Realme", "Realme C & Note", "Realme C65", "Android 14 · Realme UI", "Android 14"],
+        ["Realme", "Realme C & Note", "Realme C63", "Android 14 · Realme UI", "Android 14"],
+        ["Realme", "Realme C & Note", "Realme C61", "Android 14 · Realme UI", "Android 14"],
+        ["Realme", "Realme C & Note", "Realme C55", "Android 14 · Realme UI 5.0", "Android 14"],
+        ["Realme", "Realme C & Note", "Realme C53", "Android 13 · Realme UI T", "Android 13"],
+        ["Realme", "Realme C & Note", "Realme C51", "Android 13 · Realme UI T", "Android 13"],
+        ["Realme", "Realme C & Note", "Realme C35", "Android 12 · Realme UI R", "Android 12"],
+        ["Realme", "Realme C & Note", "Realme C33", "Android 12 · Realme UI S", "Android 12"],
+        ["Realme", "Realme C & Note", "Realme C30", "Android 11 Go · Realme UI Go", "Android 11 Go"],
+        ["Realme", "Realme C & Note", "Realme C25Y", "Android 11 · Realme UI R", "Android 11"],
+        ["Realme", "Realme C & Note", "Realme C21Y", "Android 11 · Realme UI R", "Android 11"],
+        ["Realme", "Realme C & Note", "Realme Note 60", "Android 14 · Realme UI", "Android 14"],
+        ["Realme", "Realme C & Note", "Realme Note 50", "Android 13 · Realme UI T", "Android 13"],
+
+        ["Outras Marcas", "Google Pixel", "Google Pixel 9 Pro XL", "Android 14 · Pixel UI", "Android 14"],
+        ["Outras Marcas", "Google Pixel", "Google Pixel 9 Pro", "Android 14 · Pixel UI", "Android 14"],
+        ["Outras Marcas", "Google Pixel", "Google Pixel 9", "Android 14 · Pixel UI", "Android 14"],
+        ["Outras Marcas", "Google Pixel", "Google Pixel 8a", "Android 14 · Pixel UI", "Android 14"],
+        ["Outras Marcas", "Google Pixel", "Google Pixel 8 Pro", "Android 14 · Pixel UI", "Android 14"],
+        ["Outras Marcas", "Google Pixel", "Google Pixel 8", "Android 14 · Pixel UI", "Android 14"],
+        ["Outras Marcas", "Google Pixel", "Google Pixel 7a", "Android 14 · Pixel UI", "Android 14"],
+        ["Outras Marcas", "Google Pixel", "Google Pixel 7 Pro", "Android 14 · Pixel UI", "Android 14"],
+        ["Outras Marcas", "Google Pixel", "Google Pixel 7", "Android 14 · Pixel UI", "Android 14"],
+        ["Outras Marcas", "Google Pixel", "Google Pixel 6a", "Android 14 · Pixel UI", "Android 14"],
+
+        ["Outras Marcas", "Honor", "Honor Magic6 Pro", "Android 14 · MagicOS 8.0", "Android 14"],
+        ["Outras Marcas", "Honor", "Honor Magic5 Pro", "Android 14 · MagicOS 8.0", "Android 14"],
+        ["Outras Marcas", "Honor", "Honor 200 Pro", "Android 14 · MagicOS 8.0", "Android 14"],
+        ["Outras Marcas", "Honor", "Honor 200", "Android 14 · MagicOS 8.0", "Android 14"],
+        ["Outras Marcas", "Honor", "Honor 90", "Android 14 · MagicOS 8.0", "Android 14"],
+        ["Outras Marcas", "Honor", "Honor X9b", "Android 13 · MagicOS 7.2", "Android 13"],
+        ["Outras Marcas", "Honor", "Honor X8b", "Android 13 · MagicOS 7.2", "Android 13"],
+        ["Outras Marcas", "Honor", "Honor X7b", "Android 13 · MagicOS 7.2", "Android 13"],
+
+        ["Outras Marcas", "Oppo", "Oppo Reno 12 Pro", "Android 14 · ColorOS 14.1", "Android 14"],
+        ["Outras Marcas", "Oppo", "Oppo Reno 12 F", "Android 14 · ColorOS 14", "Android 14"],
+        ["Outras Marcas", "Oppo", "Oppo Reno 11 Pro", "Android 14 · ColorOS 14", "Android 14"],
+        ["Outras Marcas", "Oppo", "Oppo Reno 11 F", "Android 14 · ColorOS 14", "Android 14"],
+        ["Outras Marcas", "Oppo", "Oppo A79 5G", "Android 14 · ColorOS 14", "Android 14"],
+        ["Outras Marcas", "Oppo", "Oppo A78 5G", "Android 14 · ColorOS 14", "Android 14"],
+        ["Outras Marcas", "Oppo", "Oppo A60", "Android 14 · ColorOS 14", "Android 14"],
+        ["Outras Marcas", "Oppo", "Oppo A58", "Android 14 · ColorOS 14", "Android 14"],
+
+        ["Outras Marcas", "Vivo", "Vivo X100 Ultra", "Android 14 · Funtouch OS 14", "Android 14"],
+        ["Outras Marcas", "Vivo", "Vivo X100 Pro", "Android 14 · Funtouch OS 14", "Android 14"],
+        ["Outras Marcas", "Vivo", "Vivo V30 Pro", "Android 14 · Funtouch OS 14", "Android 14"],
+        ["Outras Marcas", "Vivo", "Vivo V30", "Android 14 · Funtouch OS 14", "Android 14"],
+        ["Outras Marcas", "Vivo", "Vivo Y100", "Android 14 · Funtouch OS 14", "Android 14"],
+
+        ["Outras Marcas", "Asus ROG", "Asus ROG Phone 8 Pro", "Android 14 · ROG UI", "Android 14"],
+        ["Outras Marcas", "Asus ROG", "Asus ROG Phone 8", "Android 14 · ROG UI", "Android 14"],
+        ["Outras Marcas", "Asus ROG", "Asus ROG Phone 7", "Android 13 · ROG UI", "Android 13"],
+        ["Outras Marcas", "Asus ROG", "Asus ROG Phone 6", "Android 13 · ROG UI", "Android 13"],
+
+        ["Outras Marcas", "Infinix & Tecno", "Infinix Note 40 Pro", "Android 14 · XOS 14", "Android 14"],
+        ["Outras Marcas", "Infinix & Tecno", "Infinix Note 40", "Android 14 · XOS 14", "Android 14"],
+        ["Outras Marcas", "Infinix & Tecno", "Infinix Hot 40i", "Android 13 · XOS 13", "Android 13"],
+        ["Outras Marcas", "Infinix & Tecno", "Tecno Camon 30 Pro", "Android 14 · HiOS 14", "Android 14"],
+        ["Outras Marcas", "Infinix & Tecno", "Tecno Spark 20 Pro+", "Android 14 · HiOS 13.6", "Android 14"],
+        ["Outras Marcas", "Infinix & Tecno", "Tecno Spark 20", "Android 13 · HiOS 13", "Android 13"]
+      ];
+
+      const DEVICES = MODEL_SPECS.map(([brand, series, model, os, exactAndroid], idx) => ({
+        id: "dev-" + (idx + 1),
+        brand,
+        series,
+        model,
+        os,
+        exactAndroid
+      }));
+
+      const brandSelect = document.getElementById("filterBrand");
+      const seriesSelect = document.getElementById("filterSeries");
+      const searchInput = document.getElementById("searchModel");
+      const selectedModelSelect = document.getElementById("selectedModelSelect");
+      const selectedAndroidVersion = document.getElementById("selectedAndroidVersion");
+      const selectedBinaryVersion = document.getElementById("selectedBinaryVersion");
+      const deviceDefaultOsHint = document.getElementById("deviceDefaultOsHint");
+      const summaryMain = document.getElementById("summaryMain");
+      const summarySub = document.getElementById("summarySub");
+      const goShortcutsBtn = document.getElementById("goShortcutsBtn");
+      const resetAllBtn = document.getElementById("resetAllBtn");
+      const catalogContainer = document.getElementById("catalogContainer");
+      const resultsCount = document.getElementById("resultsCount");
+
+      const openAboutBtn = document.getElementById("openAboutBtn");
+      const closeAboutBtn = document.getElementById("closeAboutBtn");
+      const aboutBackdrop = document.getElementById("aboutBackdrop");
+
+      openAboutBtn.addEventListener("click", function () {
+        aboutBackdrop.classList.add("open");
+      });
+
+      closeAboutBtn.addEventListener("click", function () {
+        aboutBackdrop.classList.remove("open");
+      });
+
+      aboutBackdrop.addEventListener("click", function (e) {
+        if (e.target === aboutBackdrop) {
+          aboutBackdrop.classList.remove("open");
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && aboutBackdrop.classList.contains("open")) {
+          aboutBackdrop.classList.remove("open");
+        }
+      });
+
+      let activeDeviceId = DEVICES[0].id;
+
+      try {
+        const savedId = localStorage.getItem("selected_device_id");
+        if (savedId && DEVICES.some((d) => d.id === savedId)) {
+          activeDeviceId = savedId;
+        }
+        const savedBin = localStorage.getItem("selected_binary_version");
+        if (savedBin && Array.from(selectedBinaryVersion.options).some((o) => o.value === savedBin)) {
+          selectedBinaryVersion.value = savedBin;
+        }
+      } catch (e) {}
+
+      function inferAndroidOptionFromDevice(dev) {
+        if (dev && dev.exactAndroid) {
+          const valid = Array.from(selectedAndroidVersion.options).some((o) => o.value === dev.exactAndroid);
+          if (valid) return dev.exactAndroid;
+        }
+        return "Android 14";
+      }
+
+      const brands = Array.from(new Set(DEVICES.map((d) => d.brand)));
+      brands.forEach((b) => {
+        const opt = document.createElement("option");
+        opt.value = b;
+        opt.textContent = b;
+        brandSelect.appendChild(opt);
+      });
+
+      function populateSeriesOptions() {
+        const selectedBrand = brandSelect.value;
+        const currentSeries = seriesSelect.value;
+        const availableSeries = Array.from(
+          new Set(
+            DEVICES.filter((d) => selectedBrand === "TODAS" || d.brand === selectedBrand).map((d) => d.series)
+          )
+        );
+
+        seriesSelect.innerHTML = '<option value="TODAS">Todas as linhas (ex.: Moto G, Série A)</option>';
+        availableSeries.forEach((s) => {
+          const opt = document.createElement("option");
+          opt.value = s;
+          opt.textContent = s;
+          seriesSelect.appendChild(opt);
+        });
+
+        seriesSelect.value = availableSeries.includes(currentSeries) ? currentSeries : "TODAS";
+      }
+
+      function getFilteredDevices() {
+        const selectedBrand = brandSelect.value;
+        const selectedSeries = seriesSelect.value;
+        const term = searchInput.value.trim().toLowerCase();
+
+        return DEVICES.filter((d) => {
+          if (selectedBrand !== "TODAS" && d.brand !== selectedBrand) return false;
+          if (selectedSeries !== "TODAS" && d.series !== selectedSeries) return false;
+          if (!term) return true;
+          return (
+            d.model.toLowerCase().includes(term) ||
+            d.brand.toLowerCase().includes(term) ||
+            d.series.toLowerCase().includes(term) ||
+            d.os.toLowerCase().includes(term)
+          );
+        });
+      }
+
+      function syncModelDropdown(filteredList, shouldSyncAndroid) {
+        selectedModelSelect.innerHTML = "";
+        if (filteredList.length === 0) {
+          const opt = document.createElement("option");
+          opt.value = "";
+          opt.textContent = "Nenhum modelo encontrado no filtro";
+          selectedModelSelect.appendChild(opt);
+          goShortcutsBtn.disabled = true;
+          goShortcutsBtn.textContent = "Ir para Atalhos →";
+          deviceDefaultOsHint.textContent = "Sistema base do modelo: nenhum modelo na lista";
+          return;
+        }
+
+        goShortcutsBtn.disabled = false;
+
+        filteredList.forEach((d) => {
+          const opt = document.createElement("option");
+          opt.value = d.id;
+          opt.textContent = d.model + " [" + d.brand + " · " + d.series + "]";
+          selectedModelSelect.appendChild(opt);
+        });
+
+        if (!filteredList.some((d) => d.id === activeDeviceId)) {
+          activeDeviceId = filteredList[0].id;
+          shouldSyncAndroid = true;
+        }
+
+        selectedModelSelect.value = activeDeviceId;
+        const currentDev = DEVICES.find((d) => d.id === activeDeviceId) || filteredList[0];
+        if (currentDev) {
+          goShortcutsBtn.textContent = "Ir para " + currentDev.model + " →";
+          deviceDefaultOsHint.textContent = "Sistema base do modelo: " + currentDev.os;
+          if (shouldSyncAndroid) {
+            selectedAndroidVersion.value = inferAndroidOptionFromDevice(currentDev);
+          }
+        }
+      }
+
+      function updateSummaryAndStorage() {
+        const currentDev = DEVICES.find((d) => d.id === activeDeviceId);
+        const ver = selectedAndroidVersion.value;
+        const bin = selectedBinaryVersion.value;
+
+        if (!currentDev || goShortcutsBtn.disabled) {
+          summaryMain.textContent = "Nenhum aparelho selecionado no filtro";
+          summarySub.textContent = "Altere a marca, linha ou busca para escolher um modelo";
+          goShortcutsBtn.textContent = "Ir para Atalhos →";
+          return;
+        }
+
+        try {
+          localStorage.setItem("selected_device_id", currentDev.id);
+          localStorage.setItem("selected_android_version", ver);
+          localStorage.setItem("selected_binary_version", bin);
+        } catch (e) {}
+
+        goShortcutsBtn.textContent = "Ir para " + currentDev.model + " →";
+        summaryMain.textContent = currentDev.model + " (" + currentDev.brand + " · " + currentDev.series + ")";
+        summarySub.textContent = "Pronto: " + ver + " · " + bin + " · Atalhos reais prontos";
+      }
+
+      function goToShortcuts(deviceId) {
+        const targetId = deviceId || activeDeviceId;
+        const currentDev = DEVICES.find((d) => d.id === targetId);
+        if (!currentDev) return;
+
+        const ver = selectedAndroidVersion.value;
+        const bin = selectedBinaryVersion.value;
+
+        try {
+          localStorage.setItem("selected_device_id", currentDev.id);
+          localStorage.setItem("selected_android_version", ver);
+          localStorage.setItem("selected_binary_version", bin);
+        } catch (e) {}
+
+        const params = new URLSearchParams();
+        params.set("id", currentDev.id);
+        params.set("os", ver);
+        params.set("bin", bin);
+        window.location.href = "index.html?" + params.toString();
+      }
+
+      function renderCatalog(shouldSyncAndroid) {
+        const filtered = getFilteredDevices();
+        syncModelDropdown(filtered, shouldSyncAndroid);
+        updateSummaryAndStorage();
+
+        resultsCount.textContent =
+          filtered.length + (filtered.length === 1 ? " modelo encontrado" : " modelos encontrados");
+
+        catalogContainer.innerHTML = "";
+
+        if (filtered.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "Nenhum modelo encontrado. Ajuste a marca, linha ou busca acima.";
+          catalogContainer.appendChild(empty);
+          return;
+        }
+
+        const groupedByBrand = new Map();
+        filtered.forEach((d) => {
+          if (!groupedByBrand.has(d.brand)) groupedByBrand.set(d.brand, new Map());
+          const bySeries = groupedByBrand.get(d.brand);
+          if (!bySeries.has(d.series)) bySeries.set(d.series, []);
+          bySeries.get(d.series).push(d);
+        });
+
+        const fragment = document.createDocumentFragment();
+
+        groupedByBrand.forEach((bySeries, brandName) => {
+          const section = document.createElement("section");
+          section.className = "brand-section";
+
+          let totalBrandModels = 0;
+          bySeries.forEach((list) => {
+            totalBrandModels += list.length;
+          });
+
+          const header = document.createElement("div");
+          header.className = "brand-header";
+
+          const h2 = document.createElement("h2");
+          h2.className = "brand-name";
+          h2.textContent = brandName;
+
+          const badge = document.createElement("span");
+          badge.className = "brand-count";
+          badge.textContent = totalBrandModels + (totalBrandModels === 1 ? " modelo" : " modelos");
+
+          header.appendChild(h2);
+          header.appendChild(badge);
+          section.appendChild(header);
+
+          bySeries.forEach((modelsList, seriesName) => {
+            const group = document.createElement("div");
+            group.className = "series-group";
+
+            const sTitle = document.createElement("h3");
+            sTitle.className = "series-title";
+            sTitle.textContent = seriesName;
+            group.appendChild(sTitle);
+
+            const grid = document.createElement("div");
+            grid.className = "models-grid";
+
+            modelsList.forEach((m) => {
+              const card = document.createElement("button");
+              card.type = "button";
+              card.className = "model-card" + (m.id === activeDeviceId ? " selected-card" : "");
+              card.addEventListener("click", function () {
+                activeDeviceId = m.id;
+                selectedModelSelect.value = m.id;
+                selectedAndroidVersion.value = inferAndroidOptionFromDevice(m);
+                updateSummaryAndStorage();
+                goToShortcuts(m.id);
+              });
+
+              const nameEl = document.createElement("span");
+              nameEl.className = "model-name";
+              nameEl.textContent = m.model;
+
+              const osEl = document.createElement("span");
+              osEl.className = "model-os";
+              osEl.textContent = m.os;
+
+              const actionEl = document.createElement("span");
+              actionEl.className = "model-open";
+              actionEl.textContent = "Ir para " + m.model + " →";
+
+              card.appendChild(nameEl);
+              card.appendChild(osEl);
+              card.appendChild(actionEl);
+              grid.appendChild(card);
+            });
+
+            group.appendChild(grid);
+            section.appendChild(group);
+          });
+
+          fragment.appendChild(section);
+        });
+
+        catalogContainer.appendChild(fragment);
+      }
+
+      const pixKeyInput = document.getElementById("pixKeyInput");
+      const copyPixBtn = document.getElementById("copyPixBtn");
+      const pixFeedback = document.getElementById("pixFeedback");
+
+      pixKeyInput.value = DEFAULT_PIX_KEY;
+      try {
+        localStorage.setItem("jcinforcell_pix_key", DEFAULT_PIX_KEY);
+      } catch (e) {}
+
+      copyPixBtn.addEventListener("click", function () {
+        const key = pixKeyInput.value.trim() || DEFAULT_PIX_KEY;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(key)
+            .then(function () {
+              pixFeedback.textContent = "Chave Pix copiada: " + key;
+            })
+            .catch(function () {
+              pixKeyInput.select();
+              document.execCommand("copy");
+              pixFeedback.textContent = "Chave Pix copiada: " + key;
+            });
+        } else {
+          pixKeyInput.select();
+          document.execCommand("copy");
+          pixFeedback.textContent = "Chave Pix copiada: " + key;
+        }
+      });
+
+      brandSelect.addEventListener("change", function () {
+        populateSeriesOptions();
+        renderCatalog(true);
+      });
+
+      seriesSelect.addEventListener("change", function () {
+        renderCatalog(true);
+      });
+
+      searchInput.addEventListener("input", function () {
+        renderCatalog(true);
+      });
+
+      selectedModelSelect.addEventListener("change", function () {
+        if (!selectedModelSelect.value) return;
+        activeDeviceId = selectedModelSelect.value;
+        const dev = DEVICES.find((d) => d.id === activeDeviceId);
+        if (dev) {
+          deviceDefaultOsHint.textContent = "Sistema base do modelo: " + dev.os;
+          selectedAndroidVersion.value = inferAndroidOptionFromDevice(dev);
+        }
+        renderCatalog(false);
+      });
+
+      selectedAndroidVersion.addEventListener("change", updateSummaryAndStorage);
+      selectedBinaryVersion.addEventListener("change", updateSummaryAndStorage);
+
+      goShortcutsBtn.addEventListener("click", function () {
+        goToShortcuts(activeDeviceId);
+      });
+
+      resetAllBtn.addEventListener("click", function () {
+        brandSelect.value = "TODAS";
+        populateSeriesOptions();
+        seriesSelect.value = "TODAS";
+        searchInput.value = "";
+        activeDeviceId = DEVICES[0].id;
+        selectedBinaryVersion.value = "Binário 1 (U1 / S1)";
+        try {
+          localStorage.removeItem("selected_android_version");
+          localStorage.removeItem("selected_binary_version");
+          localStorage.setItem("selected_device_id", activeDeviceId);
+        } catch (e) {}
+        renderCatalog(true);
+      });
+
+      populateSeriesOptions();
+      const initialDev = DEVICES.find((d) => d.id === activeDeviceId) || DEVICES[0];
+      let savedOs = null;
+      try {
+        savedOs = localStorage.getItem("selected_android_version");
+      } catch (e) {}
+      if (savedOs && Array.from(selectedAndroidVersion.options).some((o) => o.value === savedOs)) {
+        selectedAndroidVersion.value = savedOs;
+        renderCatalog(false);
+      } else {
+        selectedAndroidVersion.value = inferAndroidOptionFromDevice(initialDev);
+        renderCatalog(false);
+      }
+    })();
+  </script>
+</body>
+</html>
